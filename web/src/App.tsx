@@ -98,9 +98,28 @@ function Shell({ children, route }: { children: ReactNode; route: string }) {
 
 function Routes() {
   const [route, params] = useHashRoute();
-  const { me, version } = useSession();
+  const { me, version, connectionError } = useSession();
   if (!me) {
-    return <div className="grid h-full place-items-center text-sm text-slate-500">Loading workspace…</div>;
+    if (!connectionError) {
+      return <div className="grid h-full place-items-center text-sm text-slate-500">Loading workspace…</div>;
+    }
+    return (
+      <div className="grid h-full place-items-center bg-slate-50 p-6">
+        <section className="max-w-lg rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+          <h1 className="text-xl font-semibold text-slate-900">Backend unavailable</h1>
+          <p className="mt-3 text-sm leading-6 text-slate-600">
+            This GitHub Pages preview serves the static interface only. The assistant and forms need the Fastify server.
+            Run the full app in Codespaces or start it locally with <code>npm start</code>.
+          </p>
+          <a
+            className="mt-5 inline-flex h-9 items-center rounded-lg bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700"
+            href="https://codespaces.new/Jushita12/Enterprise-Forms-Workflow-Assistant-using-PI-Framework-?quickstart=1"
+          >
+            Open in GitHub Codespaces
+          </a>
+        </section>
+      </div>
+    );
   }
   const page = (() => {
     switch (route) {

@@ -36,6 +36,7 @@ interface Session {
   refresh(): Promise<void>;
   toast(message: string, tone?: "error" | "success" | "info"): void;
   toastState: { message: string; tone: "error" | "success" | "info" } | null;
+  connectionError: string | null;
   clearToast(): void;
   version: number;
 }
@@ -46,6 +47,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [employees, setEmployees] = useState<EmployeeLite[]>([]);
   const [me, setMe] = useState<Me | null>(null);
   const [system, setSystem] = useState<SystemInfo | null>(null);
+  const [connectionError, setConnectionError] = useState<string | null>(null);
   const [toastState, setToast] = useState<Session["toastState"]>(null);
   const [version, setVersion] = useState(0);
 
@@ -58,7 +60,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    refresh().catch((e) => setToast({ message: `Could not reach the server: ${e.message}`, tone: "error" }));
+    refresh()
+      .then(() => setConnectionError(null))
+      .catch((e) => {
+        setConnectionError(e.message);
+        setToast({ message: `Could not reach the server: ${e.message}`, tone: "error" });
+      });
   }, [refresh]);
 
   const switchEmployee = useCallback(
@@ -79,8 +86,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setVersion((v) => v + 1);
   }, [refresh]);
   const value = useMemo(
-    () => ({ employees, me, system, switchEmployee, refresh: refreshAll, toast, toastState, clearToast, version }),
-    [employees, me, system, switchEmployee, refreshAll, toast, toastState, clearToast, version],
+    () => ({ employees, me, system, switchEmployee, refresh: refreshAll, toast, toastState, connectionError, clearToast, version }),
+    [employees, me, system, switchEmployee, refreshAll, toast, toastState, connectionError, clearToast, version],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

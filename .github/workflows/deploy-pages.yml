@@ -1,0 +1,43 @@
+name: Deploy static UI to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-static
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build static UI
+        run: npm run build
+      - name: Publish static UI to Pages source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r --ignore-unmatch assets
+          cp dist/web/index.html index.html
+          cp -R dist/web/assets assets
+          git add index.html assets
+          if git diff --cached --quiet; then
+            echo "Pages assets are already up to date."
+            exit 0
+          fi
+          git commit -m "Deploy static UI to GitHub Pages"
+          git push origin HEAD:main

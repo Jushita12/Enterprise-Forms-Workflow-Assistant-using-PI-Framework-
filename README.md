@@ -10,11 +10,9 @@ An internal company chatbot that helps employees complete HR and business forms 
 
 Click **Open in GitHub Codespaces**. Codespaces installs the dependencies and starts the full application automatically; its port-forwarded browser URL opens the same React UI and Fastify API served by `npm start`.
 
-### Deploy a live demo on Render
+### GitHub Pages static preview
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Jushita12/Enterprise-Forms-Workflow-Assistant-using-PI-Framework-)
-
-GitHub Pages cannot run this application's Fastify API or SQLite database, so its repository page is not the application. Use **Deploy to Render** to create the full-stack app; after deployment, open the `onrender.com` URL shown in the Render dashboard. This free demo uses simulated identities and sample data only: it has no real authentication, so anyone with the URL can use every demo identity, including the admin. Do not enter real or sensitive information. Data on the free service may be lost when the service restarts or redeploys.
+The static UI is published at [GitHub Pages](https://jushita12.github.io/Enterprise-Forms-Workflow-Assistant-using-PI-Framework-/). GitHub Pages cannot run the Fastify API or SQLite database, so assistant conversations, forms and other server-backed features are unavailable there. Use **Open in GitHub Codespaces** above to run the full application.
 
 ## Quick start
 

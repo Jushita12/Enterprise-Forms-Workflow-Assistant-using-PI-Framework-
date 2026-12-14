@@ -4,6 +4,12 @@ An internal company chatbot that helps employees complete HR and business forms 
 
 > Development / demo environment. Identities are simulated with a dropdown and there is no real authentication. Every backend operation still checks permissions on the server.
 
+## Open the application
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Jushita12/Enterprise-Forms-Workflow-Assistant-using-PI-Framework-?quickstart=1)
+
+Click **Open in GitHub Codespaces**. Codespaces installs the dependencies and starts the full application automatically; its port-forwarded browser URL opens the same React UI and Fastify API served by `npm start`.
+
 ## Quick start
 
 Requirements: Node.js 20.19 or newer (tested on Node 22) and npm.

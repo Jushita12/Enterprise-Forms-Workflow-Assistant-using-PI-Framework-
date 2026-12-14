@@ -10,6 +10,12 @@ An internal company chatbot that helps employees complete HR and business forms 
 
 Click **Open in GitHub Codespaces**. Codespaces installs the dependencies and starts the full application automatically; its port-forwarded browser URL opens the same React UI and Fastify API served by `npm start`.
 
+### Deploy a live demo on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Jushita12/Enterprise-Forms-Workflow-Assistant-using-PI-Framework-)
+
+GitHub Pages cannot run this application's Fastify API or SQLite database, so its repository page is not the application. Use **Deploy to Render** to create the full-stack app; after deployment, open the `onrender.com` URL shown in the Render dashboard. This free demo uses simulated identities and sample data only: it has no real authentication, so anyone with the URL can use every demo identity, including the admin. Do not enter real or sensitive information. Data on the free service may be lost when the service restarts or redeploys.
+
 ## Quick start
 
 Requirements: Node.js 20.19 or newer (tested on Node 22) and npm.
@@ -106,7 +112,7 @@ All versions are pinned in `package.json`.
 
 ## Limitations
 
-- Authentication is simulated. The `x-employee-id` header is trusted, so do not expose this server to a network.
+- Authentication is simulated. The `x-employee-id` header is trusted, so a public deployment is for sample data only; anyone with the URL can use every demo identity. Do not enter real or sensitive information.
 - The automated tests run in demo mode. The real-LLM path was checked up to the provider call (an invalid key produces a clean error and a saved form), but a full conversation with a live model was not run during development because no API key was available.
 - Demo-mode language understanding is rule-based. Unusual phrasing may need a second try; a real model removes that limit.
 - Per-conversation locking and the agent session cache are in-process, so run a single server instance.

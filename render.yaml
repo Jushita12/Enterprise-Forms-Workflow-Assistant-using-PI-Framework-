@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: enterprise-forms-assistant
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run serve
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: AGENT_MODE
+        value: demo
